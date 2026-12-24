@@ -1,0 +1,51 @@
+@model IEnumerable<HospitalAppointmentSystem.Models.Appointment>
+@{
+    ViewData["Title"] = "Appointments";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">Booked Appointments</h2>
+        <a asp-controller="Doctors" asp-action="Index" class="btn btn-med-primary">Make Appointment</a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    <div class="table-responsive shadow-sm rounded-3 bg-white">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="med-table-head">
+                <tr>
+                    <th class="py-3 ps-3">Patient Name</th>
+                    <th class="py-3">Doctor Name</th>
+                    <th class="py-3">Specialization</th>
+                    <th class="py-3">Appointment Date</th>
+                    <th class="py-3">Appointment Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">No appointments booked yet.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-3 fw-semibold">@item.PatientName</td>
+                            <td>@item.Doctor.Name</td>
+                            <td><span class="badge bg-info-subtle text-info-emphasis">@item.Doctor.Specialization</span></td>
+                            <td>@item.AppointmentDate.ToString("dd/MM/yyyy")</td>
+                            <td>@item.AppointmentTime.ToString("hh:mm tt")</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

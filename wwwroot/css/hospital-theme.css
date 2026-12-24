@@ -1,0 +1,104 @@
+:root {
+    --med-navy: #0f2942;
+    --med-teal: #0e8a7d;
+    --med-sky: #eef6f9;
+    --med-border: #dbe7ee;
+}
+
+body {
+    background-color: #f7fafc;
+    color: var(--med-navy);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.med-navbar {
+    background-color: var(--med-navy);
+    box-shadow: 0 2px 10px rgba(15, 41, 66, 0.12);
+}
+
+.med-navbar .navbar-brand,
+.med-navbar .nav-link {
+    color: #ffffff !important;
+}
+
+.med-navbar .nav-link:hover {
+    color: #6ee7d8 !important;
+}
+
+.med-navbar .navbar-brand img {
+    flex-shrink: 0;
+}
+
+.med-hero {
+    min-height: 420px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(95deg, rgba(15, 41, 66, 0.92) 0%, rgba(14, 138, 125, 0.78) 60%, rgba(15, 41, 66, 0.45) 100%),
+                url('/images/cover1.png') center/cover no-repeat;
+    color: #ffffff;
+}
+
+.med-sub-banner {
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(90deg, rgba(247, 250, 252, 0.94) 0%, rgba(238, 246, 249, 0.86) 55%, rgba(255, 255, 255, 0.72) 100%),
+                url('/images/cover2.png') center/cover no-repeat;
+    border: 1px solid var(--med-border);
+}
+
+.med-booking-bg {
+    background: linear-gradient(180deg, rgba(247, 250, 252, 0.95) 0%, rgba(238, 246, 249, 0.95) 100%),
+                url('/images/cover2.png') center/cover fixed no-repeat;
+    border-radius: 18px;
+}
+
+.med-badge {
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.btn-med-primary {
+    background-color: var(--med-teal);
+    border-color: var(--med-teal);
+    color: #ffffff;
+}
+
+.btn-med-primary:hover {
+    background-color: #0a6d63;
+    border-color: #0a6d63;
+    color: #ffffff;
+}
+
+.med-card {
+    border: 1px solid var(--med-border);
+    border-radius: 14px;
+    background-color: #ffffff;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.med-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15, 41, 66, 0.08);
+}
+
+.med-table-head {
+    background-color: var(--med-navy);
+    color: #ffffff;
+}
+
+.doctor-card-img {
+    width: 100%;
+    height: 100%;
+    min-height: 185px;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.doctor-avatar-sm {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    object-position: top center;
+}

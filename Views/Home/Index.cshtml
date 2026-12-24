@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container">
+    <section class="med-hero p-5 d-flex align-items-center shadow-sm">
+        <div class="col-lg-8">
+            <span class="badge med-badge rounded-pill px-3 py-2 mb-3 d-inline-flex align-items-center gap-2">
+                <img src="~/images/hospital-icon.png" alt="Monitoring Icon" width="20" height="20" class="rounded-circle bg-white p-0.5" style="object-fit: contain;" onerror="this.style.display='none'" />
+                <span>ASP.NET Core MVC • Outpatient Scheduling</span>
+            </span>
+            <h1 class="display-5 fw-bold mb-3">Hospital Appointment System</h1>
+            <p class="lead mb-4 text-white-50">
+                Browse specialists, filter by name or specialization, and book appointments Sunday–Thursday (9:00 AM – 4:30 PM).
+            </p>
+            <div class="d-flex gap-3 flex-wrap">
+                <a asp-controller="Doctors" asp-action="Index" class="btn btn-med-primary btn-lg px-4 fw-semibold">Make Appointment</a>
+                <a asp-controller="Appointments" asp-action="Index" class="btn btn-outline-light btn-lg px-4">View Appointments</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="row g-3 mt-4 text-center">
+        <div class="col-md-4">
+            <div class="med-card p-3 h-100">
+                <div class="fw-bold">Working Days</div>
+                <div class="text-muted small">Sunday – Thursday</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="med-card p-3 h-100">
+                <div class="fw-bold">Time Slots</div>
+                <div class="text-muted small">Every 30 min (9:00 AM – 4:30 PM)</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="med-card p-3 h-100">
+                <div class="fw-bold">Booking Protection</div>
+                <div class="text-muted small">Prevents double booking per doctor</div>
+            </div>
+        </div>
+    </div>
+</div>

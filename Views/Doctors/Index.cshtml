@@ -1,0 +1,82 @@
+@model HospitalAppointmentSystem.ViewModels.DoctorsIndexViewModel
+@{
+    ViewData["Title"] = "Doctors";
+}
+
+<div class="container">
+    <div class="med-sub-banner p-4 mb-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-3">
+            <img src="~/images/hospital-building-icon.png" alt="Hospital Icon" width="40" height="40" class="rounded-2 bg-white p-1 border" style="object-fit: contain;" onerror="this.style.display='none'" />
+            <div>
+                <h2 class="fw-bold mb-1">Available Doctors</h2>
+                <p class="text-muted mb-0 small">Filter by doctor name or specialization and book your slot</p>
+            </div>
+        </div>
+        <a asp-controller="Appointments" asp-action="Index" class="btn btn-outline-dark">View Appointments</a>
+    </div>
+
+    <form method="get" class="row g-2 mb-4">
+        <div class="col-md-5">
+            <input type="text" name="searchName" value="@Model.SearchName" class="form-control" placeholder="Filter by Doctor Name..." />
+        </div>
+        <div class="col-md-4">
+            <select name="specialization" class="form-select">
+                <option value="">All Specializations</option>
+                @foreach (var spec in Model.Specializations)
+                {
+                    <option value="@spec" selected="@(spec == Model.Specialization)">@spec</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3 d-grid">
+            <button type="submit" class="btn btn-dark">Filter</button>
+        </div>
+    </form>
+
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        @foreach (var doc in Model.Doctors)
+        {
+            <div class="col">
+                <div class="card med-card h-100 overflow-hidden">
+                    <div class="row g-0 align-items-center h-100">
+                        <div class="col-4 h-100">
+                            <img src="@doc.ImageUrl"
+                                 class="doctor-card-img rounded-start"
+                                 alt="@doc.Name"
+                                 onerror="this.src='https://placehold.co/220x220?text=Doctor'" />
+                        </div>
+                        <div class="col-8">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold mb-1">@doc.Name</h5>
+                                <span class="badge bg-info-subtle text-info-emphasis mb-3">@doc.Specialization</span>
+                                <div>
+                                    <a asp-controller="Appointments" asp-action="Book" asp-route-doctorId="@doc.Id"
+                                       class="btn btn-med-primary btn-sm px-3">
+                                        Book Appointment
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+                @for (int i = 1; i <= Model.TotalPages; i++)
+                {
+                    <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                        <a class="page-link" asp-action="Index"
+                           asp-route-page="@i"
+                           asp-route-searchName="@Model.SearchName"
+                           asp-route-specialization="@Model.Specialization">@i</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+</div>
